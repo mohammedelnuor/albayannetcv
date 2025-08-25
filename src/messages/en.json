@@ -1,0 +1,162 @@
+{
+  "Navbar": {
+    "title": "Al Bayan",
+    "home": "Home",
+    "abuot": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  }
+,
+   "Headerpage": {
+    "title": "Hello world!",
+    "pr": "Your partner in construction, from foundation to finishing. We serve you with expertise and quality in executing all construction and finishing works, backed by a specialized team and complete equipment",
+    "btn": "Previous Projects",
+    "hd1": "al-bayan",
+    "hd2": "construction general",
+    "hd3": "co. est"
+  },
+  
+  "projectsPage": {
+    "title": "Our Projects",
+    "projects": {
+      "1": {
+        "name": "Hoarding Works",
+        "description": "Execution and design of site barricades (hoarding) with high quality, including."
+      },
+      "2": {
+        "name": "HVAC Works",
+        "description": "Supplying, installing, and maintaining air conditioning systems to ensure a comfortable and safe environment."
+      },
+      "3": {
+        "name": "Infrastructure & Sanitation Projects",
+        "description": "Building sustainable foundations and clean environments for thriving communities."
+      },
+      "4": {
+        "name": "Financial Center Project",
+        "description": "King Abdullah Financial District: A global investment destination in the heart of Riyadh, blending cutting-edge architecture with smart infrastructure to drive Saudi economic growth."
+      },
+      "5": {
+        "name": "Architectural and Civil Works",
+        "description": "Where architectural creativity meets civil excellence — shaping spaces with purpose and precision."
+      }
+    }
+  },
+
+  "Services":{
+    "titleone": "Our",
+    "titlesec": "Services",
+    "tp": "We blend engineering precision with architectural creativity to deliver projects that stand the test of time. From concept to completion we ensure every detail is crafted to perfection.",
+    "titeleon" : "Civil & Architectural Works",
+    "onp": "Structural safety through regular inspection and maintenance.",
+    "onpp" : "Renovation and modernization of facilities to meet contemporary standards.",
+    "onppp": "Risk assessment to ensure safety and stability.",
+    "titelto" : "General Contracting for Buildings",
+    "top" : "Project management from inception to delivery.",
+    "topp": "Design and construction with a quality that combines functionality and aesthetics.",
+    "toppp": "Quality control in accordance with local and international standards.",
+    "titelithr" : "Infrastructure Development",
+    "threp" : "  Construction of roads and bridges.",
+    "threpp": " Installation of essential utilities (water, electricity, telecommunications).",
+    "threppp" : "Sanitary and stormwater drainage works."
+
+  },
+  "Construction": {
+    "title1": "Construction",
+    "title2": "& Contracting",
+    "title3": "Services",
+  "cop": "At Construction & Contracting Services, we deliver comprehensive solutions that blend engineering precision, architectural creativity and execution commitment. Our specialized team transforms your vision into reality — from initial planning to the final finishing touch — all while adhering to the highest global standards of quality.",
+
+  "titleon": "Civil & Architectural Works",
+  "lip": "Specialized surveying teams",
+  "lipp": "Professional designers",
+  "lippp": "Accurate review",
+  "lipppp": "Quantity estimations",
+  "lippppp": "GIS organization",
+
+  "titleto": "Site Surveying & Plan Execution",
+  "top": "Plastering (inside/outside)",
+  "topp": "High-quality painting",
+  "toppp": "Insulation",
+  "topppp": "Ceramic work",
+  "toppppp": "Backfilling",
+  "topppppp": "Electrical & plumbing",
+
+  "titlethre": "Concrete Execution",
+  "threp": "Cladding, columns",
+  "threpp": "Reinforced concrete works",
+
+  "titelfo": "Our Distinguishing Strengths",
+  "foli": "Expertise : Integrated facility management",
+  "folii": "Holistic Approach : Experienced team",
+  "foliii": "Client-Centric : Tailored solution",
+  "foliiii": "Innovation : Latest tech & methods",
+  "foliiiii": "Sustainability : Eco-friendly processes",
+  "foliiiiii": "Timeliness : On-time, on-budget delivery"
+},
+
+"Department" : {
+  "titleon": "Surveying Works",
+  "dp": "At Al-Bayan, our surveying division is equipped with experienced professionals and cutting-edge technology to deliver precise land assessments. Whether it's boundary demarcation, topographic mapping, or site analysis, our team ensures accurate data collection that forms the foundation for successful engineering and construction projects.",
+  "titeto": "Concrete Works",
+  "dpp": "At Al-Bayan, we specialize in high-quality concrete works that serve as the backbone of strong and durable construction. Our services include concrete casting, reinforcement installation, formwork, and surface finishing—all delivered with precision and care. Whether its residential buildings, commercial complexes, or infrastructure projects, our concrete expertise guarantees lasting performance. Using advanced techniques and industry-grade materials, our team ensures every concrete structure meets rigorous standards of safety and durability. We work closely with architects and engineers to deliver customized solutions that align with project requirements and design visions. At Al-Bayan, concrete is not just a material—it's a commitment to excellence from the ground up."
+  
+},
+
+
+  "Footer": {
+    "title": "Al Bayan Foundation",
+    "tip": "Construction, Surveying & General Contracting.",
+    "titleProducts": "Products",
+    "Email": "Email",
+    "Phone": "Phone",
+    "email1": "Tasheed@albayaninte.com",
+    "phone1": "0558826509",
+    "phone2": "0506489999",
+    "phone3": "0595663615",
+    "titleInfo": "Information",
+    "ourProjects": "Projects ",
+     "service1": "Hoarding Works",
+    "service2": "HVAC Works",
+    "service3": "Infrastructure & Sanitation Projects",
+    "service4": "Financial Center Project",
+    "service5": "Architectural and Civil Works",
+    "Home": "Home",
+    "Project": "Project",
+    "AboutUs": "About Us",
+    "Contact": "Contact",
+    "copyRight": "© 2025 Mohammed Alnour — Frontend Developer. All rights reserved."
+  },
+
+  "About" : {
+    "titleap": "Our Mission",
+    "abop" : "We strive to provide world-class contracting services, committed to innovation, quality, and sustainability. Our goal is to exceed client expectations through advanced technologies, strong partnerships, and empowering our team to deliver landmark projects. We focus on economic growth, improving community well-being, and actively contributing to Saudi Arabia's Vision 2030.",
+    "titleeapp": "Our Core Values",
+    "abopp": "Our guiding principles shape everything we do—from delivering excellence in our projects to building lasting partnerships. These five values reflect our commitment to integrity, innovation, and impact.",
+    "up": "Integrity",
+    "ilp": "We uphold the highest standards of honesty and transparency in all our actions.",
+    "upp": "Quality",
+    "ilpp" : "We are committed to delivering excellence in every project we undertake.",
+    "uppp" : "Collaboration",
+    "ilppp": "We believe in the power of teamwork and strong partnerships.",
+    "upppp": "Innovation",
+    "ilpppp": "We embrace creativity and seek new ways to improve our services and solutions.",
+    "uppppp": "Sustainability",
+    "ilppppp": "We prioritize environmentally responsible practices for a better future.",
+    "titleppp" : "Our Vision",
+    "aboppp" : "To lead the future of sustainable construction and set new standards for innovation and excellence. We aim to transform Saudi Arabias infrastructure in line with Vision 2030, to create a smarter, greener, more prosperous future for all."
+
+
+
+
+},
+"ContactForm": {
+  "title1" : "Contact " ,
+  "title2" : "us",
+  "fop": "Fill out the form below and we will respond to you as soon as possible",
+  "inp": " Full Name",
+  "inpp": " Email Address",
+  "inppp": " Message"
+
+}
+
+}
