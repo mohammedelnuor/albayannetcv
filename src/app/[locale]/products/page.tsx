@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Navbar from "@/app/components/Navbar";
 import Footar from "@/app/components/footar";
@@ -15,8 +16,8 @@ const projects = [
       "/images/ho 3.jpg",
       "/images/ho 4.jpg",
       "/images/ho 5.jpg",
-      "/images/ho 6.jpg"
-    ]
+      "/images/ho 6.jpg",
+    ],
   },
   {
     id: 2,
@@ -26,8 +27,8 @@ const projects = [
       "/images/t3.jpg",
       "/images/t4.jpg",
       "/images/t5.jpg",
-      "/images/t6.jpg"
-    ]
+      "/images/t6.jpg",
+    ],
   },
   {
     id: 3,
@@ -37,8 +38,8 @@ const projects = [
       "/images/financial3.jpg",
       "/images/financial4.jpg",
       "/images/financial5.jpg",
-      "/images/financial6.jpg"
-    ]
+      "/images/financial6.jpg",
+    ],
   },
   {
     id: 4,
@@ -48,8 +49,8 @@ const projects = [
       "/images/pr3.jpg",
       "/images/pr4.jpg",
       "/images/pr5.jpg",
-      "/images/pr6.jpg"
-    ]
+      "/images/pr6.jpg",
+    ],
   },
   {
     id: 5,
@@ -59,66 +60,207 @@ const projects = [
       "/images/m3.jpeg",
       "/images/m4.jpeg",
       "/images/m5.jpeg",
-      "/images/m6.jpeg"
-    ]
-  }
+      "/images/m6.jpeg",
+    ],
+  },
 ];
 
 export default function ProjectsPage() {
   const [selected, setSelected] = useState(0);
+  const [activeImage, setActiveImage] = useState<number | null>(null);
+
   const t = useTranslations("projectsPage");
+
+  const currentProject = projects[selected];
+  const imagesLength = currentProject.images.length;
+
+  const nextImage = () => {
+    setActiveImage((prev) => {
+      if (prev === null) return null;
+      return (prev + 1) % imagesLength;
+    });
+  };
+
+  const previousImage = () => {
+    setActiveImage((prev) => {
+      if (prev === null) return null;
+      return (prev - 1 + imagesLength) % imagesLength;
+    });
+  };
+
+  const changeProject = (index: number) => {
+    setSelected(index);
+    setActiveImage(null);
+  };
+
+  useEffect(() => {
+    if (activeImage === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveImage(null);
+      }
+
+      if (event.key === "ArrowRight") {
+        setActiveImage((prev) =>
+          prev === null ? null : (prev + 1) % imagesLength
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setActiveImage((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + imagesLength) % imagesLength
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeImage, imagesLength]);
 
   return (
     <>
       <Navbar />
 
-      <div className="min-h-screen flex flex-col items-center bg-white font-sans">
-        <h1 className="text-3xl font-bold my-8 text-black">
-          <span className="text-orange-600">{t("title")}</span>
-        </h1>
+      <div className="min-h-screen bg-[#F4F5F0] text-[#174C4F] font-sans">
 
-        <div className="w-full max-w-7xl flex flex-col-reverse md:flex-row bg-gray-50 rounded-xl shadow-lg overflow-hidden">
-          {/* تفاصيل المشروع */}
-          <main className="flex-1 p-8 flex flex-col items-center">
-            <h2 className="text-2xl font-bold mb-4 text-blue-800">
-              {t(`projects.${projects[selected].id}.name`)}
-            </h2>
+        <section className="pt-14 pb-10 px-5 text-center">
+          <h1 className="text-3xl md:text-5xl font-bold text-[#174C4F]">
+            {t("title")}
+          </h1>
+        </section>
 
-            <p className="text-gray-700 text-lg text-left mb-6 max-w-2xl">
-              {t(`projects.${projects[selected].id}.description`)}
-            </p>
+        <main className="max-w-7xl mx-auto px-4 md:px-8 pb-20">
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 w-full max-w-4xl">
-              {projects[selected].images.map((img, i) => (
-                <Image
-                  key={i}
-                  src={img}
-                  alt={`${t(`projects.${projects[selected].id}.name`)} صورة ${i + 1}`}
-                  width={700}
-                  height={700}
-                  className="rounded-lg shadow-md w-full h-40 object-contain bg-white border"
-                  priority={i === 0}
-                />
-              ))}
-            </div>
-          </main>
-
-          {/* قائمة المشاريع */}
-          <aside className="md:w-1/4 w-full bg-blue-50 border-l border-gray-200 p-4 flex md:flex-col flex-row md:space-y-2 space-x-2 md:space-x-0 overflow-x-auto md:overflow-x-visible">
-            {projects.map((project, idx) => (
+          <div className="flex flex-wrap justify-center gap-3 mb-10">
+            {projects.map((project, index) => (
               <button
                 key={project.id}
-                className={`flex-1 md:flex-none md:w-full px-4 cursor-pointer py-2 rounded-lg text-left transition font-semibold text-blue-900 hover:bg-white focus:bg-white ${
-                  selected === idx ? "bg-blue-200 border-x-4 border-orange-700" : ""
+                type="button"
+                onClick={() => changeProject(index)}
+                className={`px-5 py-3 rounded-xl text-sm md:text-base font-semibold border-2 transition-colors ${
+                  selected === index
+                    ? "bg-[#174C4F] text-white border-[#174C4F]"
+                    : "bg-white text-[#174C4F] border-[#DCE5DF]"
                 }`}
-                onClick={() => setSelected(idx)}
               >
                 {t(`projects.${project.id}.name`)}
               </button>
             ))}
-          </aside>
-        </div>
+          </div>
+
+          <section className="bg-white rounded-3xl border border-[#E1E8E2] overflow-hidden">
+
+            <div className="p-6 md:p-10 border-b border-[#E8EDE8]">
+
+              <h2 className="text-2xl md:text-3xl font-bold text-[#174C4F]">
+                {t(`projects.${currentProject.id}.name`)}
+              </h2>
+
+              <p className="text-[#E58B72] text-base md:text-lg leading-8 mt-5 max-w-4xl">
+                {t(`projects.${currentProject.id}.description`)}
+              </p>
+
+            </div>
+
+            <div className="p-4 md:p-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                {currentProject.images.map((img, index) => (
+                  <button
+                    key={img}
+                    type="button"
+                    onClick={() => setActiveImage(index)}
+                    aria-label={`${t(`projects.${currentProject.id}.name`)} ${index + 1}`}
+                    className="relative w-full aspect-[4/3] bg-[#F4F5F0] rounded-2xl overflow-hidden border border-[#E1E8E2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E58B72]"
+                  >
+                    <Image
+                      src={img}
+                      alt={`${t(`projects.${currentProject.id}.name`)} صورة ${index + 1}`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain p-2"
+                      priority={index === 0}
+                    />
+                  </button>
+                ))}
+
+              </div>
+            </div>
+
+          </section>
+        </main>
       </div>
+
+      {activeImage !== null && (
+        <div
+          className="fixed inset-0 z-[9999] bg-[#101C1C] flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t(`projects.${currentProject.id}.name`)}
+          onClick={() => setActiveImage(null)}
+        >
+
+          <button
+            type="button"
+            onClick={() => setActiveImage(null)}
+            aria-label="Close"
+            className="absolute top-5 right-5 md:top-7 md:right-8 z-30 w-12 h-12 rounded-full bg-red-600 border-2 border-red-500 text-white text-3xl flex items-center justify-center"
+          >
+            ×
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              previousImage();
+            }}
+            aria-label="Previous image"
+            className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/15 text-white text-4xl flex items-center justify-center"
+          >
+            ‹
+          </button>
+
+          <div
+            className="relative w-full h-[80vh] md:h-[88vh] mx-16 md:mx-28"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <Image
+              key={`${currentProject.id}-${activeImage}`}
+              src={currentProject.images[activeImage]}
+              alt={`${t(`projects.${currentProject.id}.name`)} صورة ${activeImage + 1}`}
+              fill
+              sizes="100vw"
+              className="object-contain"
+              priority
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              nextImage();
+            }}
+            aria-label="Next image"
+            className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/15 text-white text-4xl flex items-center justify-center"
+          >
+            ›
+          </button>
+
+        </div>
+      )}
 
       <Footar />
     </>
