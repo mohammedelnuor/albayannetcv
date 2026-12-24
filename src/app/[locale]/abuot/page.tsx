@@ -24,27 +24,31 @@ export default function About (){
         <>
       <Navbar />
 
-       <section className='bg-white py-12 px-4 mt-36' >
-        <div className=' container m-auto text-black'>
-          <div className='flex flex-col-reverse justify-around gap-4 md:flex-row'>
-            <div className='w-fit p-2 md:w-1/2 md:mt-36'>
-              <h1 className='text-3xl font-bold mb-3 '>{t("titleap")} </h1>
-              <p className='text-sm md:text-base md:m-0 m-1 ' >  {t("abop")}</p>
-            </div>
-            <div className='w-fit p-2 md:w-1/3'>
-                <Image
-                                      src="/images/hedar.png"
-                                      alt="logo"
-                                      width={500}
-                                      height={500}
-                                      priority
-                                  
-                                      />
-            </div>
-          </div>
-        </div>
-        
-       </section>
+     <section className="mt-36 bg-white px-4 py-16">
+  <div className="container mx-auto text-black">
+    <div className="flex flex-col-reverse items-center justify-between gap-8 md:flex-row">
+      <div className="w-full p-2 md:w-1/2 md:mt-20">
+        <h1 className="mb-5 text-3xl font-bold text-[#E58B72] md:text-4xl">
+          {t("titleap")}
+        </h1>
+        <p className="m-1 text-sm leading-7 md:m-0 md:text-base md:leading-8">
+          {t("abop")}
+        </p>
+      </div>
+
+      <div className="w-full md:w-1/3">
+        <Image
+          src="/images/hedar.png"
+          alt="logo"
+          width={500}
+          height={500}
+          priority
+          className="h-auto w-full object-contain"
+        />
+      </div>
+    </div>
+  </div>
+</section>
 
 <section className="bg-white py-10 md:mt-44">
   <div className="container mx-auto px-4">

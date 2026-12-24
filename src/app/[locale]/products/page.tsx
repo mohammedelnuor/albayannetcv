@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useTranslations } from "next-intl";
@@ -132,25 +131,23 @@ export default function ProjectsPage() {
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-[#F4F5F0] text-[#174C4F] font-sans">
-
-        <section className="pt-14 pb-10 px-5 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold text-[#174C4F]">
+      <div className="min-h-screen bg-[#F4F5F0] text-[#174C4F] font-sans pt-16">
+        <section className="pt-10 pb-10 px-5 text-center">
+          <h1 className="text-3xl md:text-5xl font-bold text-[#E58B72]">
             {t("title")}
           </h1>
         </section>
 
         <main className="max-w-7xl mx-auto px-4 md:px-8 pb-20">
-
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
+          <div className="flex flex-col md:flex-row md:flex-wrap justify-center gap-3 mb-10">
             {projects.map((project, index) => (
               <button
                 key={project.id}
                 type="button"
                 onClick={() => changeProject(index)}
-                className={`px-5 py-3 rounded-xl text-sm md:text-base font-semibold border-2 transition-colors ${
+                className={`w-full md:w-auto px-5 py-3 rounded-xl text-sm md:text-base font-semibold border-2 ${
                   selected === index
-                    ? "bg-[#174C4F] text-white border-[#174C4F]"
+                    ? "bg-[#E58B72] text-white border-[#E58B72]"
                     : "bg-white text-[#174C4F] border-[#DCE5DF]"
                 }`}
               >
@@ -160,9 +157,7 @@ export default function ProjectsPage() {
           </div>
 
           <section className="bg-white rounded-3xl border border-[#E1E8E2] overflow-hidden">
-
             <div className="p-6 md:p-10 border-b border-[#E8EDE8]">
-
               <h2 className="text-2xl md:text-3xl font-bold text-[#174C4F]">
                 {t(`projects.${currentProject.id}.name`)}
               </h2>
@@ -170,12 +165,10 @@ export default function ProjectsPage() {
               <p className="text-[#E58B72] text-base md:text-lg leading-8 mt-5 max-w-4xl">
                 {t(`projects.${currentProject.id}.description`)}
               </p>
-
             </div>
 
             <div className="p-4 md:p-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-
                 {currentProject.images.map((img, index) => (
                   <button
                     key={img}
@@ -190,14 +183,11 @@ export default function ProjectsPage() {
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-contain p-2"
-                      priority={index === 0}
                     />
                   </button>
                 ))}
-
               </div>
             </div>
-
           </section>
         </main>
       </div>
@@ -210,7 +200,6 @@ export default function ProjectsPage() {
           aria-label={t(`projects.${currentProject.id}.name`)}
           onClick={() => setActiveImage(null)}
         >
-
           <button
             type="button"
             onClick={() => setActiveImage(null)}
@@ -258,7 +247,6 @@ export default function ProjectsPage() {
           >
             ›
           </button>
-
         </div>
       )}
 
